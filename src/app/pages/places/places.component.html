@@ -1,0 +1,80 @@
+<section class="places-hero">
+  <div class="container">
+    <h1>Explore All Places</h1>
+    <p>Search, filter and sort through every attraction Gorakhpur has to offer.</p>
+    <app-search-bar
+      placeholder="Search 'Gorakhnath', 'lake', 'museum'..."
+      [value]="searchTerm()"
+      (valueChange)="onSearch($event)">
+    </app-search-bar>
+  </div>
+</section>
+
+<section class="places-content">
+  <div class="container">
+    <div class="filters-bar">
+      <div class="filter-group">
+        <label for="categoryFilter">Category</label>
+        <select
+          id="categoryFilter"
+          class="form-select"
+          [ngModel]="selectedCategory()"
+          (ngModelChange)="onCategoryChange($event)">
+          <option value="all">All</option>
+          @for (cat of categories; track cat.slug) {
+            <option [value]="cat.slug">{{ cat.label }}</option>
+          }
+        </select>
+      </div>
+
+      <div class="filter-group">
+        <label for="ratingFilter">Rating</label>
+        <select
+          id="ratingFilter"
+          class="form-select"
+          [ngModel]="selectedRating()"
+          (ngModelChange)="onRatingChange($event)">
+          <option [value]="0">All</option>
+          <option [value]="4">4+</option>
+          <option [value]="3">3+</option>
+        </select>
+      </div>
+
+      <div class="filter-group">
+        <label for="sortFilter">Sort By</label>
+        <select
+          id="sortFilter"
+          class="form-select"
+          [ngModel]="selectedSort()"
+          (ngModelChange)="onSortChange($event)">
+          <option value="recommended">Recommended</option>
+          <option value="rating-desc">Rating: High to Low</option>
+          <option value="name-asc">Name: A-Z</option>
+          <option value="name-desc">Name: Z-A</option>
+        </select>
+      </div>
+
+      <button type="button" class="btn btn-outline-brand-dark reset-btn" (click)="resetFilters()">
+        <i class="bi bi-arrow-counterclockwise" aria-hidden="true"></i> Reset
+      </button>
+    </div>
+
+    <p class="results-count">{{ filteredPlaces().length }} place(s) found</p>
+
+    @if (filteredPlaces().length > 0) {
+      <div class="row g-4">
+        @for (place of filteredPlaces(); track place.id) {
+          <div class="col-12 col-sm-6 col-md-4 col-lg-3">
+            <app-place-card [place]="place"></app-place-card>
+          </div>
+        }
+      </div>
+    } @else {
+      <div class="empty-state text-center">
+        <i class="bi bi-search empty-icon" aria-hidden="true"></i>
+        <h3>No places found</h3>
+        <p>Try searching with another keyword.</p>
+      </div>
+    }
+  </div>
+</section>

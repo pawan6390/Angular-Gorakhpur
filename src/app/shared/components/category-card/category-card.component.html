@@ -1,0 +1,8 @@
+<a [routerLink]="['/categories', category.slug]" class="category-card h-100">
+  <div class="category-icon">
+    <i [class]="'bi ' + category.icon" aria-hidden="true"></i>
+  </div>
+  <h3 class="category-name">{{ category.label }}</h3>
+  <p class="category-desc">{{ category.description }}</p>
+  <span class="category-count">{{ placeCount }} places</span>
+</a>

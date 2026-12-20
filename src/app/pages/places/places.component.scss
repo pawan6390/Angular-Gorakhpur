@@ -1,0 +1,96 @@
+@use 'variables' as v;
+
+.places-hero {
+  background: linear-gradient(135deg, v.$color-primary-dark, v.$color-accent);
+  color: #fff;
+  padding: 4rem 0 3rem;
+  text-align: center;
+
+  h1 {
+    color: #fff;
+    font-size: clamp(2rem, 4vw, 2.75rem);
+    margin-bottom: 0.5rem;
+  }
+
+  p {
+    color: rgba(255, 255, 255, 0.9);
+    margin-bottom: 2rem;
+  }
+}
+
+.places-content {
+  padding: 3rem 0 5rem;
+}
+
+.filters-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+  align-items: flex-end;
+  background: v.$color-surface;
+  padding: 1.25rem 1.5rem;
+  border-radius: v.$radius-md;
+  box-shadow: v.$shadow-sm;
+  margin-bottom: 1.5rem;
+  border: 1px solid v.$color-border;
+}
+
+.filter-group {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  min-width: 160px;
+
+  label {
+    font-size: 0.78rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    color: v.$color-text-muted;
+  }
+
+  .form-select {
+    border-radius: v.$radius-sm;
+    border-color: v.$color-border;
+  }
+}
+
+.reset-btn {
+  height: 40px;
+}
+
+.results-count {
+  color: v.$color-text-muted;
+  font-weight: 600;
+  margin-bottom: 1.25rem;
+}
+
+.empty-state {
+  padding: 5rem 1rem;
+
+  .empty-icon {
+    font-size: 3rem;
+    color: v.$color-primary;
+    margin-bottom: 1rem;
+    display: inline-block;
+  }
+
+  h3 {
+    margin-bottom: 0.5rem;
+  }
+
+  p {
+    color: v.$color-text-muted;
+  }
+}
+
+@media (max-width: 575.98px) {
+  .filters-bar {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .filter-group {
+    min-width: unset;
+  }
+}

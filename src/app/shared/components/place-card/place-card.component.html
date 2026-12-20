@@ -1,0 +1,33 @@
+<article class="place-card h-100">
+  <a [routerLink]="['/places', place.id]" class="place-card-image-link" [attr.aria-label]="'View details for ' + place.name">
+    <div class="place-card-image">
+      <img
+        [src]="place.image"
+        [alt]="place.name"
+        loading="lazy"
+        (error)="onImageError($event)" />
+      <span class="badge-category place-card-badge">{{ place.category }}</span>
+    </div>
+  </a>
+
+  <div class="place-card-body">
+    <h3 class="place-card-title">
+      <a [routerLink]="['/places', place.id]">{{ place.name }}</a>
+    </h3>
+
+    <p class="place-card-desc">{{ place.shortDescription }}</p>
+
+    <div class="place-card-meta">
+      <span class="place-card-location">
+        <i class="bi bi-geo-alt" aria-hidden="true"></i> {{ place.location }}
+      </span>
+      <span class="place-card-rating rating-stars">
+        <i class="bi bi-star-fill" aria-hidden="true"></i> {{ place.rating.toFixed(1) }}
+      </span>
+    </div>
+
+    <a [routerLink]="['/places', place.id]" class="btn btn-brand btn-sm w-100 mt-3">
+      View Details <i class="bi bi-arrow-right" aria-hidden="true"></i>
+    </a>
+  </div>
+</article>

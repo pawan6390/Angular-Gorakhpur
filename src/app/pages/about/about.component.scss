@@ -1,0 +1,106 @@
+@use 'variables' as v;
+
+.about-hero {
+  background: linear-gradient(135deg, v.$color-primary-dark, v.$color-accent);
+  color: #fff;
+  padding: 4.5rem 0 3.5rem;
+
+  h1 {
+    color: #fff;
+    margin-bottom: 0.5rem;
+  }
+
+  p {
+    color: rgba(255, 255, 255, 0.92);
+    font-size: 1.15rem;
+  }
+}
+
+.about-content {
+  padding: 4rem 0 5rem;
+
+  h2 {
+    margin-bottom: 1.1rem;
+  }
+
+  p {
+    color: v.$color-text-muted;
+    line-height: 1.8;
+    margin-bottom: 1rem;
+  }
+}
+
+.highlight-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1rem;
+}
+
+.highlight-chip {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  background: v.$color-bg-alt;
+  border-radius: v.$radius-md;
+  padding: 1rem 1.1rem;
+  font-weight: 600;
+  color: v.$color-primary-dark;
+
+  i {
+    font-size: 1.3rem;
+    color: v.$color-primary;
+  }
+}
+
+.tech-section {
+  background: v.$color-surface;
+  border-radius: v.$radius-lg;
+  padding: 3rem 2rem;
+  box-shadow: v.$shadow-sm;
+  border: 1px solid v.$color-border;
+  margin-bottom: 4rem;
+
+  .tech-subtitle {
+    text-align: center;
+    color: v.$color-text-muted;
+    margin-bottom: 2rem;
+  }
+}
+
+.tech-grid {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 1rem;
+}
+
+.tech-chip {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  background: v.$color-bg-alt;
+  padding: 0.7rem 1.25rem;
+  border-radius: 50px;
+  font-weight: 600;
+  color: v.$color-primary-dark;
+  font-size: 0.92rem;
+
+  i {
+    color: v.$color-primary;
+  }
+}
+
+.cta-block {
+  padding: 2rem 1rem;
+
+  p {
+    color: v.$color-text-muted;
+    margin-bottom: 1.5rem;
+  }
+}
+
+@media (max-width: 575.98px) {
+  .highlight-grid {
+    grid-template-columns: 1fr;
+  }
+}

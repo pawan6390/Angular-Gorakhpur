@@ -1,0 +1,28 @@
+// Gorakhpur Explorer — Global design tokens
+
+// Brand palette — warm saffron / maroon inspired by temple heritage
+$color-primary: #e07a1f; // saffron/orange
+$color-primary-dark: #8a3b12; // deep maroon-brown
+$color-accent: #c0392b; // temple red accent
+$color-secondary: #1f6f78; // teal for lakes/nature accents
+
+$color-surface: #ffffff;
+$color-bg: #faf6f0;
+$color-bg-alt: #fff3e6;
+
+$color-text: #2b2118;
+$color-text-muted: #6b5d52;
+$color-border: #eee0d2;
+
+$radius-sm: 8px;
+$radius-md: 14px;
+$radius-lg: 22px;
+
+$shadow-sm: 0 2px 10px rgba(43, 33, 24, 0.06);
+$shadow-md: 0 10px 30px rgba(43, 33, 24, 0.1);
+$shadow-lg: 0 20px 45px rgba(43, 33, 24, 0.16);
+
+$transition-base: all 0.25s ease;
+
+$font-heading: 'Poppins', 'Segoe UI', sans-serif;
+$font-body: 'Inter', 'Segoe UI', sans-serif;

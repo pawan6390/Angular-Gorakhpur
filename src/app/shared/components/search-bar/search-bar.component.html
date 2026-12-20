@@ -1,0 +1,19 @@
+<form class="search-bar" role="search" (ngSubmit)="onSubmit()">
+  <label for="siteSearch" class="visually-hidden">Search places</label>
+  <i class="bi bi-search search-icon" aria-hidden="true"></i>
+  <input
+    id="siteSearch"
+    type="search"
+    class="search-input"
+    [placeholder]="placeholder"
+    [ngModel]="value"
+    name="search"
+    (ngModelChange)="onInput($event)"
+    autocomplete="off" />
+  @if (value) {
+    <button type="button" class="btn-clear" aria-label="Clear search" (click)="clear()">
+      <i class="bi bi-x-lg" aria-hidden="true"></i>
+    </button>
+  }
+  <button type="submit" class="btn btn-brand search-btn">Search</button>
+</form>

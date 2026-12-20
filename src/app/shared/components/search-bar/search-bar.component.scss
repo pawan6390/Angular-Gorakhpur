@@ -1,0 +1,62 @@
+@use 'variables' as v;
+
+.search-bar {
+  position: relative;
+  display: flex;
+  align-items: center;
+  background: v.$color-surface;
+  border-radius: 50px;
+  box-shadow: v.$shadow-md;
+  padding: 0.4rem 0.4rem 0.4rem 1.25rem;
+  max-width: 720px;
+  width: 100%;
+  margin: 0 auto;
+}
+
+.search-icon {
+  color: v.$color-primary;
+  font-size: 1.1rem;
+  margin-right: 0.6rem;
+}
+
+.search-input {
+  flex: 1;
+  border: none;
+  outline: none;
+  font-size: 1rem;
+  padding: 0.6rem 0.25rem;
+  background: transparent;
+  color: v.$color-text;
+
+  &::placeholder {
+    color: v.$color-text-muted;
+  }
+}
+
+.btn-clear {
+  border: none;
+  background: transparent;
+  color: v.$color-text-muted;
+  padding: 0.4rem 0.6rem;
+
+  &:hover {
+    color: v.$color-accent;
+  }
+}
+
+.search-btn {
+  border-radius: 50px;
+  white-space: nowrap;
+}
+
+@media (max-width: 575.98px) {
+  .search-bar {
+    flex-wrap: wrap;
+    border-radius: v.$radius-md;
+  }
+
+  .search-btn {
+    width: 100%;
+    margin-top: 0.4rem;
+  }
+}

@@ -1,0 +1,61 @@
+<section class="about-hero">
+  <div class="container text-center">
+    <h1>About Gorakhpur Explorer</h1>
+    <p>Discover the Spiritual &amp; Cultural Heart of Eastern Uttar Pradesh</p>
+  </div>
+</section>
+
+<section class="about-content">
+  <div class="container">
+    <div class="row align-items-center g-5 mb-5">
+      <div class="col-12 col-lg-6">
+        <h2>Our Purpose</h2>
+        <p>
+          Gorakhpur Explorer is a frontend tourism project designed to help visitors discover the
+          famous attractions of Gorakhpur, Uttar Pradesh. From ancient temples and historical
+          landmarks to serene lakes, green parks, engaging museums, bustling markets, and modern
+          shopping destinations — this platform brings together everything that makes Gorakhpur
+          a fascinating city to explore.
+        </p>
+        <p>
+          Whether you are a first-time visitor planning your trip or a local resident wanting to
+          rediscover your city, Gorakhpur Explorer offers an organized, searchable, and visually
+          rich way to explore what the city has to offer.
+        </p>
+      </div>
+      <div class="col-12 col-lg-6">
+        <div class="highlight-grid">
+          @for (item of highlights; track item.label) {
+            <div class="highlight-chip">
+              <i [class]="'bi ' + item.icon" aria-hidden="true"></i>
+              <span>{{ item.label }}</span>
+            </div>
+          }
+        </div>
+      </div>
+    </div>
+
+    <div class="tech-section">
+      <h2 class="text-center">Built With</h2>
+      <p class="text-center tech-subtitle">
+        A modern, fully frontend technology stack — no backend, no database, no paid APIs.
+      </p>
+      <div class="tech-grid">
+        @for (tech of technologies; track tech.name) {
+          <div class="tech-chip">
+            <i [class]="'bi ' + tech.icon" aria-hidden="true"></i>
+            <span>{{ tech.name }}</span>
+          </div>
+        }
+      </div>
+    </div>
+
+    <div class="cta-block text-center">
+      <h2>Ready to Explore?</h2>
+      <p>Start discovering Gorakhpur's finest destinations today.</p>
+      <a routerLink="/places" class="btn btn-brand btn-lg">
+        Explore Places <i class="bi bi-arrow-right" aria-hidden="true"></i>
+      </a>
+    </div>
+  </div>
+</section>

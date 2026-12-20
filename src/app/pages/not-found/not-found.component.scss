@@ -1,0 +1,30 @@
+@use 'variables' as v;
+
+.not-found-page {
+  min-height: 65vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 4rem 1rem;
+  background: v.$color-bg-alt;
+}
+
+.not-found-icon {
+  font-size: 3.5rem;
+  color: v.$color-primary;
+  margin-bottom: 1rem;
+}
+
+.not-found-code {
+  font-size: clamp(4rem, 12vw, 7rem);
+  font-weight: 800;
+  color: v.$color-primary-dark;
+  margin-bottom: 0.5rem;
+  line-height: 1;
+}
+
+.not-found-text {
+  font-size: 1.25rem;
+  color: v.$color-text-muted;
+  margin-bottom: 2rem;
+}

@@ -1,0 +1,133 @@
+@if (place(); as p) {
+  <section class="details-hero">
+    <img
+      [src]="p.image"
+      [alt]="p.name"
+      class="details-hero-img"
+      (error)="onImageError($event)" />
+    <div class="details-hero-overlay"></div>
+    <div class="container details-hero-content">
+      <a routerLink="/places" class="back-link">
+        <i class="bi bi-arrow-left" aria-hidden="true"></i> Back to Explore
+      </a>
+      <span class="badge-category">{{ p.category }}</span>
+      <h1>{{ p.name }}</h1>
+      <div class="details-hero-meta">
+        <span><i class="bi bi-geo-alt" aria-hidden="true"></i> {{ p.location }}</span>
+        <span class="rating-stars"><i class="bi bi-star-fill" aria-hidden="true"></i> {{ p.rating.toFixed(1) }}</span>
+      </div>
+    </div>
+  </section>
+
+  <section class="details-body">
+    <div class="container">
+      <div class="row g-4">
+        <div class="col-12 col-lg-8">
+          <h2>About {{ p.name }}</h2>
+          <p class="description">{{ p.description }}</p>
+
+          <h3>Famous For</h3>
+          <div class="famous-tags">
+            @for (tag of p.famousFor; track tag) {
+              <span class="tag">{{ tag }}</span>
+            }
+          </div>
+
+          <h3 class="mt-4">Location on Map</h3>
+          <app-map
+            [latitude]="p.latitude"
+            [longitude]="p.longitude"
+            [placeName]="p.name"
+            [locationLabel]="p.location">
+          </app-map>
+
+          <div class="map-actions">
+            <a [href]="getDirectionsUrl(p)" target="_blank" rel="noopener noreferrer" class="btn btn-brand">
+              <i class="bi bi-signpost-2" aria-hidden="true"></i> Get Directions
+            </a>
+            <a [href]="p.mapUrl" target="_blank" rel="noopener noreferrer" class="btn btn-outline-brand-dark">
+              <i class="bi bi-map" aria-hidden="true"></i> Open in Google Maps
+            </a>
+          </div>
+        </div>
+
+        <div class="col-12 col-lg-4">
+          <div class="info-card">
+            <h3>Visitor Information</h3>
+            <ul class="info-list">
+              <li>
+                <i class="bi bi-geo-alt-fill" aria-hidden="true"></i>
+                <div>
+                  <strong>Address</strong>
+                  <span>{{ p.address }}</span>
+                </div>
+              </li>
+              @if (p.openingTime) {
+                <li>
+                  <i class="bi bi-door-open-fill" aria-hidden="true"></i>
+                  <div>
+                    <strong>Opening Time</strong>
+                    <span>{{ p.openingTime }}</span>
+                  </div>
+                </li>
+              }
+              @if (p.closingTime) {
+                <li>
+                  <i class="bi bi-door-closed-fill" aria-hidden="true"></i>
+                  <div>
+                    <strong>Closing Time</strong>
+                    <span>{{ p.closingTime }}</span>
+                  </div>
+                </li>
+              }
+              @if (p.entryFee) {
+                <li>
+                  <i class="bi bi-ticket-perforated-fill" aria-hidden="true"></i>
+                  <div>
+                    <strong>Entry Fee</strong>
+                    <span>{{ p.entryFee }}</span>
+                  </div>
+                </li>
+              }
+              @if (p.bestTimeToVisit) {
+                <li>
+                  <i class="bi bi-calendar-heart-fill" aria-hidden="true"></i>
+                  <div>
+                    <strong>Best Time to Visit</strong>
+                    <span>{{ p.bestTimeToVisit }}</span>
+                  </div>
+                </li>
+              }
+              <li>
+                <i class="bi bi-star-fill" aria-hidden="true"></i>
+                <div>
+                  <strong>Rating</strong>
+                  <span>{{ p.rating.toFixed(1) }} / 5</span>
+                </div>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      @if (relatedPlaces().length > 0) {
+        <div class="related-section">
+          <h2>You May Also Like</h2>
+          <div class="row g-4">
+            @for (rp of relatedPlaces(); track rp.id) {
+              <div class="col-12 col-sm-6 col-md-3">
+                <app-place-card [place]="rp"></app-place-card>
+              </div>
+            }
+          </div>
+        </div>
+      }
+    </div>
+  </section>
+} @else {
+  <section class="not-found-inline container text-center">
+    <h2>Place not found</h2>
+    <p>The place you're looking for doesn't exist.</p>
+    <a routerLink="/places" class="btn btn-brand">Back to Explore</a>
+  </section>
+}
